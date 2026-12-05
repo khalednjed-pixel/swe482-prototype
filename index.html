@@ -31,7 +31,8 @@ select,input[type=text]{font:inherit;width:100%;padding:10px;border-radius:8px;b
 .steps span{width:28px;height:6px;border-radius:3px;background:var(--line)}
 .steps span.d{background:var(--acc)}
 .bar{position:sticky;top:0;z-index:10;background:var(--acc);color:var(--accInk);display:flex;gap:12px;align-items:center;padding:10px max(3vw,12px);flex-wrap:wrap}
-.bar .t{flex:1 1 320px;font-weight:600;line-height:1.35}
+.bar .t{flex:1 1 320px;font-weight:700;line-height:1.3;font-size:clamp(18px,2.2vw,24px)}
+.bar .tn{display:block;font-size:13px;font-weight:600;opacity:.75;letter-spacing:.02em}
 .bar .clock{font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.85}
 .bar button{background:transparent;color:var(--accInk);border-color:color-mix(in srgb,var(--accInk) 50%,transparent);padding:8px 14px;min-height:40px}
 .bar button.pri{background:var(--accInk);color:var(--acc)}
@@ -54,7 +55,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;white-space:nowrap}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:10px;padding:14px;font-size:13px}
 .big{font-size:44px;font-weight:800;letter-spacing:-.02em}
-@media(max-width:600px){.bar .t{font-size:14px}table{font-size:13px}}
+@media(max-width:600px){.bar .t{font-size:17px}table{font-size:13px}}
 </style>
 </head><body>
 <div class="note">Student concept prototype for a university HCI course (SWE 482). Not affiliated with Jarir or Saudi Arabia Railways. No real purchases or bookings.</div>
@@ -62,18 +63,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-r
 
 <script>
 {
-const S={ // screens: image, base width/height, hotspots [x,y,w,h,action]
- jhome:{img:'img/jhome.jpg',w:1440,h:900,hs:[[966,844,111,39,'cookie:accept'],[1095,844,105,39,'cookie:reject'],[1218,843,102,41,'cookie:settings'],[1231,8,89,24,'toast:Language switch (only English in this prototype)'],[1118,226,152,42,'goal:products'],[120,364,187,111,'goal:products'],[301,59,859,47,'toast:Search is not part of this task']]},
- jproduct:{img:'img/jproduct.jpg',w:1637,h:728,hs:[[1153,532,325,51,'goal:addtocart'],[1068,325,410,46,'prot:none'],[1068,381,410,46,'prot:12 months'],[1068,437,410,46,'prot:24 months'],[1068,490,150,22,'toast:Protection covers accidental damage and liquid spills']]},
- jsearch:{img:'img/jsearch.jpg',w:1165,h:486,hs:[[82,222,252,180,'pick:0'],[351,222,252,180,'pick:1'],[620,222,252,180,'pick:2'],[889,222,252,180,'pick:3'],[82,130,550,36,'toast:Suggestions are not active in this prototype'],[1095,420,55,26,'toast:Cases are hidden in this prototype']]},
- jcompare:{img:'img/jcompare.jpg',w:1440,h:818,hs:[[518,431,200,47,'nav:jcart'],[985,431,200,47,'nav:jcart'],[756,229,82,24,'toast:Remove is not active in this prototype'],[1223,229,82,24,'toast:Remove is not active in this prototype'],[1150,170,280,60,'toast:Differences are already highlighted']]},
- jcart:{img:'img/jcart.jpg',w:1440,h:600,hs:[[943,364,354,47,'goal:checkout'],[943,423,354,19,'nav:jsearch'],[762,206,107,19,'toast:Quantity set to 2'],[600,385,113,19,'toast:Protection options would open here'],[749,376,116,17,'toast:Item removed (Undo available)']]},
- shome:{img:'img/shome.jpg',w:1111,h:694,hs:[[835,283,169,33,'goal:findtrains'],[60,250,600,40,'toast:Stations and date are filled in for this test']]},
- sfare:{img:'img/sfare.jpg',w:1637,h:614,hs:[[620,192,460,50,'fare:saver'],[1131,193,460,49,'fare:economy']]},
- spass:{img:'img/spass.jpg',w:1637,h:534,hs:[[1132,387,455,49,'nav:sextras'],[50,270,1000,60,'toast:Your details are filled in for this test'],[1130,345,20,20,'toast:Conditions accepted']]},
- sextras:{img:'img/sextras.jpg',w:1440,h:600,hs:[[943,376,354,47,'goal:payment'],[943,435,354,19,'nav:spass'],[775,217,90,37,'extra:seat'],[745,320,120,40,'extra:baggage'],[745,405,120,40,'extra:meal'],[745,490,120,40,'extra:lounge']]},
- spay:{img:'img/spay.jpg',w:1440,h:684,hs:[[943,379,354,47,'goal:pay'],[943,438,354,19,'nav:sextras'],[837,221,28,19,'toast:Edit would return to Passengers']]}
-};
+const S={"jhome": {"img": "img/jhome.jpg", "w": 1440, "h": 660, "hs": [[301, 59, 859, 47, "toast:Search is not part of this task"], [170, 313, 152, 42, "goal:products"], [120, 419, 187, 145, "goal:products"], [323, 419, 187, 145, "toast:Only laptops are part of this test"], [525, 419, 187, 145, "toast:Only laptops are part of this test"], [728, 419, 187, 145, "toast:Only laptops are part of this test"], [931, 419, 187, 145, "toast:Only laptops are part of this test"], [1133, 419, 187, 145, "toast:Only laptops are part of this test"], [966, 604, 111, 39, "cookie:accept"], [1095, 604, 105, 39, "cookie:reject"], [1218, 603, 102, 41, "cookie:settings"]]}, "jproduct": {"img": "img/jproduct.jpg", "w": 1440, "h": 610, "hs": [[301, 59, 859, 47, "toast:Search is not part of this task"], [923, 286, 374, 49, "prot:none"], [923, 345, 374, 47, "prot:12 months"], [923, 402, 374, 47, "prot:24 months"], [923, 459, 374, 17, "toast:Protection covers accidental damage and liquid spills"], [1011, 492, 286, 47, "goal:addtocart"]]}, "jsearch": {"img": "img/jsearch.jpg", "w": 1440, "h": 658, "hs": [[120, 182, 1200, 35, "toast:Suggestions are not active in this prototype"], [120, 280, 287, 263, "pick:0"], [425, 280, 287, 263, "pick:1"], [729, 280, 287, 263, "pick:2"], [1034, 280, 287, 263, "pick:3"], [1280, 584, 40, 21, "toast:Cases are hidden in this prototype"]]}, "jcompare": {"img": "img/jcompare.jpg", "w": 1440, "h": 832, "hs": [[1060, 164, 261, 36, "toast:Differences are already highlighted"], [756, 229, 82, 24, "toast:Remove is not active in this prototype"], [1223, 229, 82, 24, "toast:Remove is not active in this prototype"], [518, 445, 200, 47, "nav:jcart"], [985, 445, 200, 47, "nav:jcart"]]}, "jcart": {"img": "img/jcart.jpg", "w": 1440, "h": 600, "hs": [[762, 206, 107, 19, "toast:Quantity set to 2"], [600, 385, 113, 19, "toast:Protection options would open here"], [749, 376, 116, 17, "toast:Item removed (Undo available)"], [943, 364, 354, 47, "goal:checkout"], [943, 423, 354, 19, "nav:jsearch"]]}, "shome": {"img": "img/shome.jpg", "w": 1440, "h": 741, "hs": [[146, 281, 1148, 67, "toast:Stations and date are filled in for this test"], [1094, 366, 200, 47, "goal:findtrains"]]}, "sfare": {"img": "img/sfare.jpg", "w": 1637, "h": 614, "hs": [[620, 192, 460, 50, "fare:saver"], [1131, 193, 460, 49, "fare:economy"]]}, "spass": {"img": "img/spass.jpg", "w": 1440, "h": 600, "hs": [[120, 188, 768, 307, "toast:Your details are filled in for this test"], [943, 400, 354, 47, "nav:sextras"]]}, "sextras": {"img": "img/sextras.jpg", "w": 1440, "h": 600, "hs": [[775, 217, 90, 37, "extra:seat"], [826, 303, 38, 35, "extra:baggage"], [826, 388, 38, 35, "extra:meal"], [826, 473, 38, 35, "extra:lounge"], [943, 376, 354, 47, "goal:payment"], [943, 435, 354, 19, "nav:spass"]]}, "spay": {"img": "img/spay.jpg", "w": 1440, "h": 684, "hs": [[837, 221, 28, 19, "toast:Edit would return to Passengers"], [943, 379, 354, 47, "goal:pay"], [943, 438, 354, 19, "nav:sextras"]]}};
 const T=[
  {id:'T1',site:'Jarir',start:'jhome',text:'You want to buy a laptop for university. Open the store and get to the laptops.',goal:['products']},
  {id:'T2',site:'Jarir',start:'jproduct',text:'Add this HP OmniBook Ultra laptop to your cart without any protection plan.',goal:['addtocart']},
@@ -113,15 +103,15 @@ function brief(){
  const t=T[st.ti];
  app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} of ${T.length} · ${t.site}</p><h1>${esc(t.text)}</h1>
  <p class="mut">The timer starts when you press Start. If you get stuck, press "I'm stuck" to move on.</p><button class="pri" id="s">Start task ${st.ti+1}</button></div>`;
- document.getElementById('s').onclick=()=>{cur={id:t.id,t0:Date.now(),mis:0,clicks:0,path:[t.start],notes:[]};show(t.start)};
+ document.getElementById('s').onclick=()=>{cur={id:t.id,t0:Date.now(),pause:0,mis:0,clicks:0,path:[t.start],notes:[]};show(t.start)};
  window.scrollTo(0,0);
 }
 function show(key){
  const t=T[st.ti],s=S[key];cur.scr=key;document.querySelectorAll('.toast').forEach(x=>x.remove());
- app.innerHTML=`<div class="bar"><div class="t">Task ${st.ti+1}: ${esc(t.text)}</div><span class="clock" id="clk">0:00</span>${t.answerBtn?'<button class="pri" id="ans">I have the answer</button>':''}<button id="stuck">I'm stuck</button></div>
+ app.innerHTML=`<div class="bar"><div class="t"><span class="tn">Task ${st.ti+1} of ${T.length}</span>${esc(t.text)}</div><span class="clock" id="clk">0:00</span>${t.answerBtn?'<button class="pri" id="ans">I have the answer</button>':''}<button id="stuck">I'm stuck</button></div>
  <div class="stage"><div class="screen" id="scr"><img src="${s.img}" alt="Prototype screen" draggable="false">${s.hs.map((h,i)=>`<div class="hs" data-i="${i}" role="button" aria-label="${esc(h[4].split(':').slice(-1)[0])}" style="left:${h[0]/s.w*100}%;top:${h[1]/s.h*100}%;width:${h[2]/s.w*100}%;height:${h[3]/s.h*100}%"></div>`).join('')}</div></div>`;
  clearInterval(timer);const clk=document.getElementById('clk');
- timer=setInterval(()=>{const x=Math.round((Date.now()-cur.t0)/1000);clk.textContent=Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},500);
+ timer=setInterval(()=>{const x=Math.round((Date.now()-cur.t0-cur.pause)/1000);clk.textContent=Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},500);
  const scr=document.getElementById('scr');
  scr.addEventListener('click',e=>{cur.clicks++;const h=e.target.closest('.hs');
   if(!h){cur.mis++;scr.classList.add('flash');setTimeout(()=>scr.classList.remove('flash'),450);return}
@@ -147,19 +137,20 @@ function act(a){
  if(v==='pay')return ask();
 }
 function ask(){
- const t=T[st.ti];cur.tq=Date.now();clearInterval(timer);
+ const t=T[st.ti];cur.tq=Date.now();clearInterval(timer);cur.fin=Date.now();
  app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} of ${T.length}</p><h1>${esc(t.q)}</h1><div class="opts">${t.opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
  app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;cur.answer=t.opts[i];
   let ok=i===t.right;if(st.ti===5)ok=ok&&cur.fare==='saver';if(st.ti===6)ok=ok&&!(cur.extra&&cur.extra.length);
   finish(ok,'answered '+t.opts[i],cur.tq)});
 }
 function finish(ok,why,tEnd){
- clearInterval(timer);cur.sec=Math.round(((tEnd||Date.now())-cur.t0)/1000);cur.ok=ok;cur.why=why;
+ clearInterval(timer);const end=tEnd||Date.now();if(!cur.fin)cur.fin=end;cur.sec=Math.round((end-cur.t0-cur.pause)/1000);cur.ok=ok;cur.why=why;
  app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} done</p><h1>How easy or difficult was this task?</h1>
  <div class="scale" id="sc">${[1,2,3,4,5,6,7].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><div class="ends"><span>1 very difficult</span><span>7 very easy</span></div>
  <label for="cm">Anything confusing? (optional)</label><input type="text" id="cm" maxlength="300">
- <p style="margin-top:16px"><button class="pri" id="nx" disabled>Next</button></p></div>`;
+ <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button id="bk">← Back to the task</button><button class="pri" id="nx" disabled>Next</button></p></div>`;
  let ease=0;app.querySelectorAll('#sc button').forEach(b=>b.onclick=()=>{ease=+b.dataset.n;app.querySelectorAll('#sc button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('nx').disabled=false});
+ document.getElementById('bk').onclick=()=>{cur.pause+=Date.now()-cur.fin;cur.fin=0;cur.backs=(cur.backs||0)+1;cur.notes.push('went back to task');delete cur.answer;show(cur.scr)};
  document.getElementById('nx').onclick=()=>{cur.ease=ease;cur.comment=document.getElementById('cm').value.trim();st.res.push(cur);cur=null;st.ti++;st.phase=st.ti<T.length?'brief':'sus';render()};
  window.scrollTo(0,0);
 }
