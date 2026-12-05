@@ -12,7 +12,8 @@ function findSpan(txt){return [...document.querySelectorAll('span,div')].filter(
 function paint(){
  document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=counts[e.dataset.cnt]||0);
  if(seat){seat.textContent=counts.seat?'Seat 7A ✓':'Choose'}
- if(key==='sextras'){const rows=[...document.querySelectorAll('div')].filter(d=>d.children.length===2&&d.children[0].textContent==='Extras');rows.forEach(r=>r.children[1].textContent='SAR '+sum())}
+ if(document.querySelector('[data-hs="goal:payment"]')){const rows=[...document.querySelectorAll('div')].filter(d=>d.children.length===2&&d.children[0].textContent==='Extras');rows.forEach(r=>r.children[1].textContent='SAR '+sum())}
+ if(!document.querySelector('[data-hs="goal:pay"],[data-hs="goal:payment"]'))return;
  const tot=135+sum();
  [...document.querySelectorAll('div')].filter(d=>d.children.length===2&&d.children[0].textContent==='Total').forEach(r=>r.children[1].textContent='SAR '+tot);
  const pay=document.querySelector('[data-hs="goal:pay"]');if(pay)pay.textContent='Pay SAR '+tot;
