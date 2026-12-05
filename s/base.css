@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#1d1d1f;background:#fff;width:1440px;font-size:15px}
+.top{display:flex;justify-content:space-between;padding:8px 120px;font-size:13px;color:#555;border-bottom:1px solid #eee}
+.hdr{display:flex;align-items:center;gap:28px;padding:18px 120px;border-bottom:1px solid #e5e5e5}
+.logo{width:46px;height:46px;border-radius:50%;border:7px solid #d71920;position:relative}
+.logo:after{content:"";position:absolute;left:12px;top:-4px;width:8px;height:40px;background:#d71920}
+.search{flex:1;background:#f2f2f4;border-radius:10px;padding:14px 18px;color:#888}
+.small{font-size:12px;color:#666}
+.wrap{padding:24px 120px}
+h1{font-size:28px;font-weight:700;margin-bottom:16px}
+.card{border:1px solid #e2e2e2;border-radius:14px;padding:22px;background:#fff}
+.btn-red{background:#d71920;color:#fff;border-radius:8px;padding:14px 22px;font-weight:600;text-align:center}
+.btn-teal{background:#2b6474;color:#fff;border-radius:8px;padding:14px 22px;font-weight:600;text-align:center}
+.btn-ghost{border:1.5px solid #bbb;border-radius:8px;padding:13px 22px;font-weight:600;text-align:center;color:#333;background:#fff}
+.ann{position:relative;outline:3px solid #1f9d55;outline-offset:6px;border-radius:8px}
+.n{position:absolute;width:34px;height:34px;border-radius:50%;background:#1f9d55;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 0 0 3px #fff}
+.chip{display:inline-block;border:1px solid #ddd;border-radius:6px;padding:3px 9px;font-size:12px;color:#555;margin:2px}
+.price{color:#d71920;font-weight:800}
+.sarbar{background:#1b4a52;color:#fff;display:flex;align-items:center;gap:34px;padding:16px 120px;font-size:14px}
+.sarbar b{font-size:22px;letter-spacing:1px;margin-right:20px}
+.steps{display:flex;padding:18px 120px;border-bottom:1px solid #e5e5e5;background:#fff}
+.steps div{flex:1;color:#888;font-weight:600}
+.steps .done{color:#1f9d55}.steps .cur{color:#2b6474}
+.bg{background:#f3f4f4}
+.lang{display:inline-flex;border:1px solid #ccc;border-radius:6px;overflow:hidden;font-weight:600}.lang span{padding:3px 10px}.lang .on{background:#1d1d1f;color:#fff}
+.cb{border-radius:8px;padding:11px 22px;font-weight:600}
+.field{border:1px solid #cfd6d8;border-radius:8px;padding:12px 14px;background:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.flabel{font-size:13px;font-weight:600;color:#333;margin-bottom:6px}
+.logo{border:none!important;border-radius:0!important;background:url(jlogo.png) center/contain no-repeat}
+.logo:after{display:none!important}

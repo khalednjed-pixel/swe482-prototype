@@ -1,0 +1,30 @@
+<!doctype html><html><head><link rel="stylesheet" href="base.css"><style>
+.pm{display:flex;align-items:center;gap:14px;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.pm.sel{border:2px solid #2b6474}
+.rad{width:18px;height:18px;border-radius:50%;border:2px solid #999}.sel .rad{border:6px solid #2b6474}
+label{font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:6px}
+.in{border:1px solid #ccc;border-radius:8px;padding:12px;color:#333;background:#fff}
+.err{border:2px solid #c0392b}
+</style><link rel="stylesheet" href="live.css"><script src="bridge.js" defer></script></head><body class="bg">
+<div class="sarbar"><b>SAR</b><span>About SAR</span><span>Passenger Services</span><span>Companies Services</span><span>Help &amp; Support</span><span style="margin-left:auto">عربي</span></div>
+<div class="steps"><div class="done">✓ Passengers</div><div class="done">✓ Extras</div><div class="cur">3 · Payment</div></div>
+<div class="wrap" style="display:flex;gap:32px;align-items:flex-start">
+<div style="flex:1"><h1>Payment</h1>
+<div class="card" style="margin-bottom:22px;display:flex;justify-content:space-between;align-items:center"><div><b>Riyadh → Dammam · Wed, 9 Dec · 05:09</b><div class="small" style="margin-top:4px">Faisal Alamer · Economy Saver · 1 adult</div></div><span style="color:#2b6474;font-weight:600" data-hs="toast:Edit would return to Passengers">Edit</span></div>
+<div class="card"><b style="font-size:17px;display:block;margin-bottom:14px">How would you like to pay?</b>
+<div class="pm sel"><span class="rad"></span><b>Card (mada, Visa, Mastercard)</b></div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:12px 0 16px 32px">
+<div><label>Card number</label><div class="in">4847 3500 1234 5678</div></div>
+<div class="" style="outline-color:#1f9d55"><label>Expiry</label><div class="in err">13 / 27</div><div style="color:#c0392b;font-size:12px;margin-top:5px">Month must be 01 to 12</div></div>
+<div><label>CVV</label><div class="in">•••</div></div></div>
+<div class="pm"><span class="rad"></span><b>Apple Pay</b></div>
+<div class="pm"><span class="rad"></span><b>STC Pay</b></div>
+</div></div>
+<div class="card" style="width:400px"><b style="font-size:18px">Before you pay</b>
+<div class="" style="margin:14px 0;background:#f6f7f8;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.7"><b>Economy Saver rules</b><br>Change: 50% fee · Cancel: 75% fee<br>No-show: 100% fee · Cabin bag 10 kg</div>
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #eee;font-weight:700;font-size:18px"><span>Total</span><span>SAR 135</span></div>
+<div style="font-size:13px;color:#444;margin-bottom:12px">☐ I agree to the <u>ticket conditions</u> and <u>privacy policy</u></div>
+<div class="btn-teal" data-hs="goal:pay">Pay SAR 135</div>
+<div style="text-align:center;margin-top:12px;color:#2b6474;font-weight:600" data-hs="nav:sextras">← Back to Extras</div></div>
+</div>
+</body></html>

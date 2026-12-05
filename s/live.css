@@ -1,0 +1,9 @@
+html,body{overflow:hidden}
+[data-hs]{cursor:pointer;transition:filter .15s,box-shadow .15s}
+[data-hs]:hover{filter:brightness(.96)}
+.btn-red[data-hs]:hover,.btn-teal[data-hs]:hover,.cb[data-hs]:hover{filter:brightness(1.1)}
+[data-hs]:active{transform:translateY(1px)}
+.live-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:8px}
+.live-ph.cover{object-fit:cover;border-radius:0}
+.flash [data-hs]{outline:3px solid rgba(31,157,85,.9)!important;background-color:rgba(31,157,85,.12)}
+.stp span{cursor:pointer;user-select:none}

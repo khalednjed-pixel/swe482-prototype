@@ -41,6 +41,7 @@ select,input[type=text]{font:inherit;width:100%;padding:10px;border-radius:8px;b
 .screen{position:relative;max-width:1440px;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:6px;overflow:hidden;background:#fff;touch-action:manipulation}
 .screen img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .hs{position:absolute;border-radius:6px;cursor:pointer}
+.screen.live iframe{display:block;border:0;width:1440px;transform-origin:0 0}
 .ph{position:absolute;object-fit:contain;background:#fff;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s}
 .ph.cover{object-fit:cover;border-radius:1vw 1vw 0 0}
 .screen.flash .hs{background:rgba(31,157,85,.22);outline:2px solid rgba(31,157,85,.9)}
@@ -111,26 +112,38 @@ function brief(){
  window.scrollTo(0,0);
 }
 function show(key){
- const t=T[st.ti],s=S[key];cur.scr=key;document.querySelectorAll('.toast').forEach(x=>x.remove());
+ const t=T[st.ti],s=S[key];cur.scr=key;cur.lh=null;document.querySelectorAll('.toast').forEach(x=>x.remove());
+ const live=!!LIVE[key];
  app.innerHTML=`<div class="bar"><div class="t"><span class="tn">Task ${st.ti+1} of ${T.length}</span>${esc(t.text)}</div><span class="clock" id="clk">0:00</span>${t.answerBtn?'<button class="pri" id="ans">I have the answer</button>':''}<button id="stuck">I'm stuck</button></div>
- <div class="stage"><div class="screen" id="scr"><img src="${s.img}" alt="Prototype screen" draggable="false">${(s.ph||[]).map(p=>`<img class="ph${p[5]==='cover'?' cover':''}" src="${p[4]}" alt="" referrerpolicy="no-referrer" onload="this.style.opacity=1" onerror="this.remove()" style="left:${p[0]/s.w*100}%;top:${p[1]/s.h*100}%;width:${p[2]/s.w*100}%;height:${p[3]/s.h*100}%">`).join('')}${s.hs.map((h,i)=>`<div class="hs" data-i="${i}" role="button" aria-label="${esc(h[4].split(':').slice(-1)[0])}" style="left:${h[0]/s.w*100}%;top:${h[1]/s.h*100}%;width:${h[2]/s.w*100}%;height:${h[3]/s.h*100}%"></div>`).join('')}</div></div>`;
+${live?`<div class="stage"><div class="screen live" id="scr"><iframe id="lf" title="Prototype screen" scrolling="no" src="s/${key}.html?v=${LV}"></iframe></div></div>`:`<div class="stage"><div class="screen" id="scr"><img src="${s.img}" alt="Prototype screen" draggable="false">${(s.ph||[]).map(p=>`<img class="ph${p[5]==='cover'?' cover':''}" src="${p[4]}" alt="" referrerpolicy="no-referrer" onload="this.style.opacity=1" onerror="this.remove()" style="left:${p[0]/s.w*100}%;top:${p[1]/s.h*100}%;width:${p[2]/s.w*100}%;height:${p[3]/s.h*100}%">`).join('')}${s.hs.map((h,i)=>`<div class="hs" data-i="${i}" role="button" aria-label="${esc(h[4].split(':').slice(-1)[0])}" style="left:${h[0]/s.w*100}%;top:${h[1]/s.h*100}%;width:${h[2]/s.w*100}%;height:${h[3]/s.h*100}%"></div>`).join('')}</div></div>`}`;
  clearInterval(timer);const clk=document.getElementById('clk');
  timer=setInterval(()=>{const x=Math.round((Date.now()-cur.t0-cur.pause)/1000);clk.textContent=Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},500);
  const scr=document.getElementById('scr');
- scr.addEventListener('click',e=>{cur.clicks++;const h=e.target.closest('.hs');
+ if(live){cur.lf=document.getElementById('lf');fit()}
+ else scr.addEventListener('click',e=>{cur.clicks++;const h=e.target.closest('.hs');
   if(!h){cur.mis++;scr.classList.add('flash');setTimeout(()=>scr.classList.remove('flash'),450);return}
   act(s.hs[+h.dataset.i][4])});
  document.getElementById('stuck').onclick=()=>finish(false,'gave up');
  if(t.answerBtn)document.getElementById('ans').onclick=()=>ask(null);
  window.scrollTo(0,0);
 }
+const LV='7',LIVE={jhome:1,jproduct:1,jsearch:1,jcompare:1,jcart:1,shome:1,spass:1,sextras:1,spay:1};
+function fit(){const f=cur&&cur.lf;if(!f||!f.isConnected)return;const scr=f.parentElement,r=scr.clientWidth/1440,h=cur.lh||S[cur.scr].h;f.style.height=h+'px';f.style.transform='scale('+r+')';scr.style.height=Math.ceil(h*r)+'px'}
+addEventListener('resize',fit);
+addEventListener('message',e=>{const f=cur&&cur.lf;if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
+ if(d.t==='h'){cur.lh=d.h;fit()}
+ else if(d.t==='ready'){f.contentWindow.postMessage({t:'state',counts:cur.counts||{},price:cur.price||{},cookie:cur.cookie,prot:cur.prot},'*')}
+ else if(d.t==='miss'){cur.clicks++;cur.mis++}
+ else if(d.t==='extras'){cur.counts=d.counts;cur.price=d.price;cur.extra=Object.keys(d.counts).filter(k=>d.counts[k]>0)}
+ else if(d.t==='hs'){cur.clicks++;act(d.a)}});
 function act(a){
  const [k,v]=[a.slice(0,a.indexOf(':')),a.slice(a.indexOf(':')+1)];const t=T[st.ti];
  if(k==='toast')return toast(v);
  if(k==='nav'){cur.path.push(v);return show(v)}
- if(k==='cookie'){cur.cookie=v;cur.notes.push('cookie '+v);return toast(v==='settings'?'Cookie settings would open here':'Cookie choice saved: '+v)}
- if(k==='prot'){cur.prot=v;cur.notes.push('protection '+v);return toast(v==='none'?'No protection selected':'Protection selected: '+v)}
- if(k==='extra'){cur.extra=(cur.extra||[]).concat(v);cur.notes.push('added '+v);return toast('Added: '+v)}
+ if(k==='unextra')return;
+ if(k==='cookie'){cur.cookie=v;cur.notes.push('cookie '+v);if(LIVE[cur.scr]&&v!=='settings')return;return toast(v==='settings'?'Cookie settings would open here':'Cookie choice saved: '+v)}
+ if(k==='prot'){cur.prot=v;cur.notes.push('protection '+v);if(LIVE[cur.scr])return;return toast(v==='none'?'No protection selected':'Protection selected: '+v)}
+ if(k==='extra'){cur.notes.push('added '+v);if(LIVE[cur.scr])return;cur.extra=(cur.extra||[]).concat(v);return toast('Added: '+v)}
  if(k==='cart')return finish(v==='hp','added '+(v==='hp'?'HP OmniBook Ultra':'MacBook Air')+' to cart');
  if(k==='pick'){cur.pick=+v;return finish(+v===0,'picked result '+(+v+1))}
  if(k==='fare'){cur.fare=v;cur.notes.push('fare '+v);return ask()}
