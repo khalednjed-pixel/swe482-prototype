@@ -189,7 +189,7 @@ function done(){
   ...st.res.map(r=>`${r.id}: ${r.ok?'SUCCESS':'FAIL'} | ${r.sec}s | ${r.clicks} taps, ${r.mis} misses | ease ${r.ease}/7 | ${r.why}${r.notes.length?' | '+r.notes.join(', '):''}${r.comment?' | "'+r.comment+'"':''}`),'',
   `SUS answers: ${st.sus.join(',')}`,`SUS score: ${score}`,st.like?`Liked: ${st.like}`:'',st.dislike?`Confusing: ${st.dislike}`:''].filter((l,i,a)=>l!==''||a[i-1]!=='');
  const txt=lines.join('\n');
- app.innerHTML=`<div class="wrap"><h1>Thank you!</h1><p><b>Please send this result to the student who shared the link</b>: tap Copy and paste it in WhatsApp, or take a screenshot of this page.</p>
+ app.innerHTML=`<div class="wrap"><h1>Thank you!</h1><p><b>Please send this result to the student who shared the link</b>: tap Copy and paste it in WhatsApp, or take a screenshot of this page.</p><p class="card"><b>Optional, 5 minutes:</b> answer a few open questions about how you shop and book online. <a href="interview.html" target="_blank" rel="noopener">Open the short interview</a> (opens in a new tab, your result above stays here).</p>
  <div class="card"><div class="mut">Your usability score (SUS)</div><div class="big">${score}</div><p class="mut">Above 68 counts as above average.</p>
  <div class="scroll"><table><thead><tr><th>Task</th><th>Result</th><th>Time</th><th>Misses</th><th>Ease</th></tr></thead><tbody>${st.res.map(r=>`<tr><td>${r.id}</td><td style="color:${r.ok?'var(--ok)':'var(--bad)'}">${r.ok?'Success':'Not completed'}</td><td>${r.sec}s</td><td>${r.mis}</td><td>${r.ease}/7</td></tr>`).join('')}</tbody></table></div></div>
  <p><button class="pri" id="cp">Copy result text</button> <span id="cpm" class="mut"></span></p><pre id="tx"></pre></div>`;

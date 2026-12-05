@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Short Interview</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#eef1f3);--mut:light-dark(#5b646c,#a3adb5);--line:light-dark(#dde2e6,#2c3338);--acc:light-dark(#1b4a52,#7cc4cf);--accInk:light-dark(#fff,#0c1a1d);--panel:light-dark(#f4f6f7,#1b1f22);--warn:light-dark(#fff4d6,#3a3020);--ok:#1f9d55;--bad:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.note{background:var(--warn);font-size:13px;padding:6px 16px;text-align:center}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:8px 0 10px}
+h2{font-size:19px;margin:28px 0 6px;color:var(--acc)}
+.mut{color:var(--mut)}
+.q{margin:18px 0}
+.q label{display:block;font-weight:600;margin-bottom:6px}
+textarea,input{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--acc);background:var(--acc);color:var(--accInk);padding:11px 18px;font-weight:600}
+pre{white-space:pre-wrap;background:color-mix(in srgb,var(--line) 40%,transparent);padding:14px;border-radius:10px;font-size:14px}
+.saved{font-size:13px}
+</style></head><body>
+<div class="note">Student interview for a university HCI course (SWE 482). Not affiliated with Jarir or Saudi Arabia Railways.</div>
+<div class="wrap">
+<p class="mut">About 5 minutes · every question is optional</p>
+<h1>Short interview: shopping and train booking online</h1>
+<p>Answer in your own words. Short answers are fine, and you can skip any question. Your answers save on this device as you type, so you can leave and come back. At the end, copy your answers and send them back to us.</p>
+<div class="q"><label for="code">Your name or a nickname (we will use a code like P1 in the report)</label><input id="code" type="text"></div>
+<div id="qs"></div>
+<h2>Send your answers</h2>
+<p><button id="cp">Copy my answers</button> <span id="msg" class="mut"></span></p>
+<pre id="out"></pre>
+<p class="saved mut" id="sv"></p>
+</div>
+<script>
+const Q=[
+ ['Shopping online (for example jarir.com)',[
+  'When did you last buy electronics online? What did you buy, and from which site?',
+  'How do you usually choose between two laptops or phones? What information do you look for first?',
+  'Have you ever added something to your cart by mistake, or found an extra item or plan in your cart that you did not want? What happened?',
+  'What annoys you most on shopping websites (pop-ups, cookie messages, search, comparing, checkout…)?']],
+ ['Booking a train (for example sar.com.sa)',[
+  'Have you booked a train or bus ticket online? How was it?',
+  'When you choose between fares (cheap vs. flexible), what do you want to know before you pay?',
+  'How do you feel about extras (seat, baggage, meal, lounge) being offered during booking?',
+  'What would make booking a ticket on your phone faster or easier for you?']],
+ ['About the prototype you just tried (skip if you did not try it)',[
+  'Which part of the prototype felt the easiest, and why?',
+  'Was anything confusing or not what you expected?',
+  'If you could change one thing in the design, what would it be?']]];
+let n=0;const qs=document.getElementById('qs');
+qs.innerHTML=Q.map(([h,list])=>'<h2>'+h+'</h2>'+list.map(t=>{n++;return '<div class="q"><label for="a'+n+'">'+n+'. '+t+'</label><textarea id="a'+n+'" data-q="'+t.replace(/"/g,'&quot;')+'"></textarea></div>'}).join('')).join('');
+const fields=[document.getElementById('code'),...document.querySelectorAll('textarea')];
+const K='swe482-interview';let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+fields.forEach(f=>{if(saved[f.id])f.value=saved[f.id];f.addEventListener('input',()=>{saved[f.id]=f.value;try{localStorage.setItem(K,JSON.stringify(saved));document.getElementById('sv').textContent='Saved on this device'}catch(e){}render()})});
+function text(){const c=document.getElementById('code').value.trim();
+ return 'SWE482 INTERVIEW'+(c?' - '+c:'')+'\n'+new Date().toLocaleString()+'\n\n'+[...document.querySelectorAll('textarea')].map((t,i)=>(i+1)+'. '+t.dataset.q+'\n→ '+(t.value.trim()||'(skipped)')).join('\n\n')}
+function render(){document.getElementById('out').textContent=text()}render();
+document.getElementById('cp').onclick=async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(text());m.textContent='Copied. Paste it in WhatsApp to us.'}catch(e){m.textContent='Copy is blocked here. Select the text below or take a screenshot.'}};
+</script></body></html>
