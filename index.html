@@ -127,7 +127,7 @@ ${live?`<div class="stage"><div class="screen live" id="scr"><iframe id="lf" tit
  if(t.answerBtn)document.getElementById('ans').onclick=()=>ask(null);
  window.scrollTo(0,0);
 }
-const LV='7',LIVE={jhome:1,jproduct:1,jsearch:1,jcompare:1,jcart:1,shome:1,spass:1,sextras:1,spay:1};
+const LV='8',LIVE={jhome:1,jproduct:1,jsearch:1,jcompare:1,jcart:1,shome:1,spass:1,sextras:1,spay:1};
 function fit(){const f=cur&&cur.lf;if(!f||!f.isConnected)return;const scr=f.parentElement,r=scr.clientWidth/1440,h=cur.lh||S[cur.scr].h;f.style.height=h+'px';f.style.transform='scale('+r+')';scr.style.height=Math.ceil(h*r)+'px'}
 addEventListener('resize',fit);
 addEventListener('message',e=>{const f=cur&&cur.lf;if(!f||e.source!==f.contentWindow)return;const d=e.data||{};
