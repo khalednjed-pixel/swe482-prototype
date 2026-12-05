@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jarir and SAR Prototype Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a neutral usability-test harness that stays out of the way of the screens
+   IDEA a lab session: one task card, the prototype, a stopwatch
+   PICTURE the prototype screen itself, full width
+   COLOUR white ground, near-black ink, teal #1b4a52 for the harness, amber for the disclaimer
+   TYPE system sans
+   LAYOUT slim task bar on top, screen below; cards centred for intro, ratings and results */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#eef1f3);--mut:light-dark(#5b646c,#a3adb5);--line:light-dark(#dde2e6,#2c3338);--acc:light-dark(#1b4a52,#7cc4cf);--accInk:light-dark(#fff,#0c1a1d);--panel:light-dark(#f4f6f7,#1b1f22);--warn:light-dark(#fff4d6,#3a3020);--ok:#1f9d55;--bad:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.note{background:var(--warn);font-size:13px;padding:6px max(4vw,16px);text-align:center}
+.wrap{max-width:760px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:22px;margin:0 0 10px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);margin:16px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 18px;min-height:44px}
+button.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,input[type=text]{font:inherit;width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.steps span{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.steps span.d{background:var(--acc)}
+.bar{position:sticky;top:0;z-index:10;background:var(--acc);color:var(--accInk);display:flex;gap:12px;align-items:center;padding:10px max(3vw,12px);flex-wrap:wrap}
+.bar .t{flex:1 1 320px;font-weight:600;line-height:1.35}
+.bar .clock{font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.85}
+.bar button{background:transparent;color:var(--accInk);border-color:color-mix(in srgb,var(--accInk) 50%,transparent);padding:8px 14px;min-height:40px}
+.bar button.pri{background:var(--accInk);color:var(--acc)}
+.stage{padding:14px max(3vw,10px) 40px;background:var(--panel);min-height:70vh}
+.screen{position:relative;max-width:1440px;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:6px;overflow:hidden;background:#fff;touch-action:manipulation}
+.screen img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;border-radius:6px;cursor:pointer}
+.screen.flash .hs{background:rgba(31,157,85,.22);outline:2px solid rgba(31,157,85,.9)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#16191c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:min(92vw,520px);z-index:30}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+.scale button{padding:10px 0}
+.scale.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale button.on,.opts button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opts button{text-align:left}
+.sus{border-top:1px solid var(--line);padding:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:10px;padding:14px;font-size:13px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:600px){.bar .t{font-size:14px}table{font-size:13px}}
+</style>
+</head><body>
+<div class="note">Student concept prototype for a university HCI course (SWE 482). Not affiliated with Jarir or Saudi Arabia Railways. No real purchases or bookings.</div>
+<div id="app"><div class="wrap"><h1>Prototype usability test</h1><p class="mut">Loading…</p></div></div>
+
+<script>
+{
+const S={ // screens: image, base width/height, hotspots [x,y,w,h,action]
+ jhome:{img:'img/jhome.jpg',w:1440,h:900,hs:[[966,844,111,39,'cookie:accept'],[1095,844,105,39,'cookie:reject'],[1218,843,102,41,'cookie:settings'],[1231,8,89,24,'toast:Language switch (only English in this prototype)'],[1118,226,152,42,'goal:products'],[120,364,187,111,'goal:products'],[301,59,859,47,'toast:Search is not part of this task']]},
+ jproduct:{img:'img/jproduct.jpg',w:1637,h:728,hs:[[1153,532,325,51,'goal:addtocart'],[1068,325,410,46,'prot:none'],[1068,381,410,46,'prot:12 months'],[1068,437,410,46,'prot:24 months'],[1068,490,150,22,'toast:Protection covers accidental damage and liquid spills']]},
+ jsearch:{img:'img/jsearch.jpg',w:1165,h:486,hs:[[82,222,252,180,'pick:0'],[351,222,252,180,'pick:1'],[620,222,252,180,'pick:2'],[889,222,252,180,'pick:3'],[82,130,550,36,'toast:Suggestions are not active in this prototype'],[1095,420,55,26,'toast:Cases are hidden in this prototype']]},
+ jcompare:{img:'img/jcompare.jpg',w:1440,h:818,hs:[[518,431,200,47,'nav:jcart'],[985,431,200,47,'nav:jcart'],[756,229,82,24,'toast:Remove is not active in this prototype'],[1223,229,82,24,'toast:Remove is not active in this prototype'],[1150,170,280,60,'toast:Differences are already highlighted']]},
+ jcart:{img:'img/jcart.jpg',w:1440,h:600,hs:[[943,364,354,47,'goal:checkout'],[943,423,354,19,'nav:jsearch'],[762,206,107,19,'toast:Quantity set to 2'],[600,385,113,19,'toast:Protection options would open here'],[749,376,116,17,'toast:Item removed (Undo available)']]},
+ shome:{img:'img/shome.jpg',w:1111,h:694,hs:[[835,283,169,33,'goal:findtrains'],[60,250,600,40,'toast:Stations and date are filled in for this test']]},
+ sfare:{img:'img/sfare.jpg',w:1637,h:614,hs:[[620,192,460,50,'fare:saver'],[1131,193,460,49,'fare:economy']]},
+ spass:{img:'img/spass.jpg',w:1637,h:534,hs:[[1132,387,455,49,'nav:sextras'],[50,270,1000,60,'toast:Your details are filled in for this test'],[1130,345,20,20,'toast:Conditions accepted']]},
+ sextras:{img:'img/sextras.jpg',w:1440,h:600,hs:[[943,376,354,47,'goal:payment'],[943,435,354,19,'nav:spass'],[775,217,90,37,'extra:seat'],[745,320,120,40,'extra:baggage'],[745,405,120,40,'extra:meal'],[745,490,120,40,'extra:lounge']]},
+ spay:{img:'img/spay.jpg',w:1440,h:684,hs:[[943,379,354,47,'goal:pay'],[943,438,354,19,'nav:sextras'],[837,221,28,19,'toast:Edit would return to Passengers']]}
+};
+const T=[
+ {id:'T1',site:'Jarir',start:'jhome',text:'You want to buy a laptop for university. Open the store and get to the laptops.',goal:['products']},
+ {id:'T2',site:'Jarir',start:'jproduct',text:'Add this HP OmniBook Ultra laptop to your cart without any protection plan.',goal:['addtocart']},
+ {id:'T3',site:'Jarir',start:'jsearch',text:'Find the 15-inch MacBook Air with 16 GB RAM and tap it.',goal:['pick']},
+ {id:'T4',site:'Jarir',start:'jcompare',text:'Compare the two laptops. Which one has more storage? Tap "I have the answer" when you know.',answerBtn:true,q:'Which laptop has more storage?',opts:['HP OmniBook Ultra','MacBook Air 13.6" M5','They have the same storage'],right:0},
+ {id:'T5',site:'SAR',start:'shome',text:'Book a one-way train ticket from Riyadh to Dammam. Start the search for trains.',goal:['findtrains']},
+ {id:'T6',site:'SAR',start:'sfare',text:'Choose the cheaper fare.',goal:['fare'],q:'What is the cancellation fee of the fare you chose?',opts:['40% fee','50% fee','75% fee','100% fee'],right:2},
+ {id:'T7',site:'SAR',start:'spass',text:'Your details are already filled in. Continue to payment without adding any extras.',goal:['payment','pay'],q:'How much will you pay?',opts:['SAR 135','SAR 145','SAR 185'],right:0}
+];
+const SUS=['I think that I would like to use this website frequently.','I found the website unnecessarily complex.','I thought the website was easy to use.','I think that I would need the support of a technical person to be able to use this website.','I found the various functions in this website were well integrated.','I thought there was too much inconsistency in this website.','I would imagine that most people would learn to use this website very quickly.','I found the website very cumbersome to use.','I felt very confident using the website.','I needed to learn a lot of things before I could get going with this website.'];
+
+let st={phase:'intro',bg:{},ti:0,res:[],sus:Array(10).fill(0)};
+let cur=null,timer=null;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)};
+const steps=()=>'<div class="steps" aria-hidden="true">'+T.map((t,i)=>`<span class="${i<st.ti?'d':''}"></span>`).join('')+'</div>';
+
+function intro(){
+ app.innerHTML=`<div class="wrap"><h1>Help us test a website redesign</h1>
+ <p>We are four students testing new designs for two Saudi websites: the Jarir online store and the SAR train booking site. You will do <b>7 short tasks</b> on clickable screens, then answer 10 quick questions. It takes about <b>10 minutes</b>. We are testing the design, not you.</p>
+ <p class="mut">Tap buttons on the screens as if they were real. Some parts are not clickable; that is normal. A laptop works best, and on a phone you can zoom in.</p>
+ <div class="card"><h2>About you</h2>
+ <label for="age">Age</label><select id="age"><option value="">Choose…</option><option>Under 18</option><option>18–24</option><option>25–34</option><option>35–49</option><option>50 or older</option></select>
+ <label for="occ">Occupation</label><select id="occ"><option value="">Choose…</option><option>University student</option><option>Employee</option><option>Self-employed</option><option>Not working / retired</option><option>Other</option></select>
+ <label for="shop">How often do you shop online?</label><select id="shop"><option value="">Choose…</option><option>Weekly</option><option>Monthly</option><option>A few times a year</option><option>Never</option></select>
+ <label for="train">Have you booked a train ticket online before?</label><select id="train"><option value="">Choose…</option><option>Yes</option><option>No</option></select>
+ <label for="dev">Device you are using</label><select id="dev"><option value="">Choose…</option><option>Laptop or desktop</option><option>Tablet</option><option>Phone</option></select>
+ <label class="chk" style="margin-top:18px"><input type="checkbox" id="ok"> I agree to take part. My answers are anonymous and are used only for a university course project.</label>
+ </div><button class="pri" id="go" disabled>Start the test</button></div>`;
+ const ids=['age','occ','shop','train','dev','ok'];
+ const chk=()=>document.getElementById('go').disabled=!(ids.slice(0,5).every(i=>document.getElementById(i).value)&&document.getElementById('ok').checked);
+ ids.forEach(i=>document.getElementById(i).addEventListener('change',chk));
+ document.getElementById('go').onclick=()=>{ids.slice(0,5).forEach(i=>st.bg[i]=document.getElementById(i).value);st.phase='brief';render()};
+}
+function brief(){
+ const t=T[st.ti];
+ app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} of ${T.length} · ${t.site}</p><h1>${esc(t.text)}</h1>
+ <p class="mut">The timer starts when you press Start. If you get stuck, press "I'm stuck" to move on.</p><button class="pri" id="s">Start task ${st.ti+1}</button></div>`;
+ document.getElementById('s').onclick=()=>{cur={id:t.id,t0:Date.now(),mis:0,clicks:0,path:[t.start],notes:[]};show(t.start)};
+ window.scrollTo(0,0);
+}
+function show(key){
+ const t=T[st.ti],s=S[key];cur.scr=key;document.querySelectorAll('.toast').forEach(x=>x.remove());
+ app.innerHTML=`<div class="bar"><div class="t">Task ${st.ti+1}: ${esc(t.text)}</div><span class="clock" id="clk">0:00</span>${t.answerBtn?'<button class="pri" id="ans">I have the answer</button>':''}<button id="stuck">I'm stuck</button></div>
+ <div class="stage"><div class="screen" id="scr"><img src="${s.img}" alt="Prototype screen" draggable="false">${s.hs.map((h,i)=>`<div class="hs" data-i="${i}" role="button" aria-label="${esc(h[4].split(':').slice(-1)[0])}" style="left:${h[0]/s.w*100}%;top:${h[1]/s.h*100}%;width:${h[2]/s.w*100}%;height:${h[3]/s.h*100}%"></div>`).join('')}</div></div>`;
+ clearInterval(timer);const clk=document.getElementById('clk');
+ timer=setInterval(()=>{const x=Math.round((Date.now()-cur.t0)/1000);clk.textContent=Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},500);
+ const scr=document.getElementById('scr');
+ scr.addEventListener('click',e=>{cur.clicks++;const h=e.target.closest('.hs');
+  if(!h){cur.mis++;scr.classList.add('flash');setTimeout(()=>scr.classList.remove('flash'),450);return}
+  act(s.hs[+h.dataset.i][4])});
+ document.getElementById('stuck').onclick=()=>finish(false,'gave up');
+ if(t.answerBtn)document.getElementById('ans').onclick=()=>ask(null);
+ window.scrollTo(0,0);
+}
+function act(a){
+ const [k,v]=[a.slice(0,a.indexOf(':')),a.slice(a.indexOf(':')+1)];const t=T[st.ti];
+ if(k==='toast')return toast(v);
+ if(k==='nav'){cur.path.push(v);return show(v)}
+ if(k==='cookie'){cur.cookie=v;cur.notes.push('cookie '+v);return toast(v==='settings'?'Cookie settings would open here':'Cookie choice saved: '+v)}
+ if(k==='prot'){cur.prot=v;cur.notes.push('protection '+v);return toast(v==='none'?'No protection selected':'Protection selected: '+v)}
+ if(k==='extra'){cur.extra=(cur.extra||[]).concat(v);cur.notes.push('added '+v);return toast('Added: '+v)}
+ if(k==='pick'){cur.pick=+v;return finish(+v===0,'picked result '+(+v+1))}
+ if(k==='fare'){cur.fare=v;cur.notes.push('fare '+v);return ask()}
+ if(v==='payment'){cur.path.push('spay');return show('spay')}
+ if(!t.goal||!t.goal.includes(v))return toast('This step is not part of this test');
+ if(v==='products')return finish(cur.cookie==='accept'||cur.cookie==='reject',cur.cookie?'reached laptops':'reached laptops, no cookie choice');
+ if(v==='addtocart')return finish(!cur.prot||cur.prot==='none','protection '+(cur.prot||'none'));
+ if(v==='findtrains')return finish(true,'found search');
+ if(v==='pay')return ask();
+}
+function ask(){
+ const t=T[st.ti];cur.tq=Date.now();clearInterval(timer);
+ app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} of ${T.length}</p><h1>${esc(t.q)}</h1><div class="opts">${t.opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+ app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;cur.answer=t.opts[i];
+  let ok=i===t.right;if(st.ti===5)ok=ok&&cur.fare==='saver';if(st.ti===6)ok=ok&&!(cur.extra&&cur.extra.length);
+  finish(ok,'answered '+t.opts[i],cur.tq)});
+}
+function finish(ok,why,tEnd){
+ clearInterval(timer);cur.sec=Math.round(((tEnd||Date.now())-cur.t0)/1000);cur.ok=ok;cur.why=why;
+ app.innerHTML=`<div class="wrap">${steps()}<p class="mut">Task ${st.ti+1} done</p><h1>How easy or difficult was this task?</h1>
+ <div class="scale" id="sc">${[1,2,3,4,5,6,7].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><div class="ends"><span>1 very difficult</span><span>7 very easy</span></div>
+ <label for="cm">Anything confusing? (optional)</label><input type="text" id="cm" maxlength="300">
+ <p style="margin-top:16px"><button class="pri" id="nx" disabled>Next</button></p></div>`;
+ let ease=0;app.querySelectorAll('#sc button').forEach(b=>b.onclick=()=>{ease=+b.dataset.n;app.querySelectorAll('#sc button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('nx').disabled=false});
+ document.getElementById('nx').onclick=()=>{cur.ease=ease;cur.comment=document.getElementById('cm').value.trim();st.res.push(cur);cur=null;st.ti++;st.phase=st.ti<T.length?'brief':'sus';render()};
+ window.scrollTo(0,0);
+}
+function sus(){
+ app.innerHTML=`<div class="wrap"><h1>Last step: 10 quick statements</h1><p class="mut">Think about the screens you just used. 1 = strongly disagree, 5 = strongly agree.</p>
+ ${SUS.map((q,i)=>`<div class="sus"><p><b>${i+1}.</b> ${esc(q)}</p><div class="scale s5" data-q="${i}">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n}">${n}</button>`).join('')}</div></div>`).join('')}
+ <label for="lk">What did you like most? (optional)</label><input type="text" id="lk" maxlength="300">
+ <label for="dl">What was most confusing? (optional)</label><input type="text" id="dl" maxlength="300">
+ <p style="margin-top:18px"><button class="pri" id="fin" disabled>See my results</button></p></div>`;
+ app.querySelectorAll('.scale').forEach(row=>row.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.sus[+row.dataset.q]=+b.dataset.n;row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('fin').disabled=st.sus.some(v=>!v)}));
+ document.getElementById('fin').onclick=()=>{st.like=document.getElementById('lk').value.trim();st.dislike=document.getElementById('dl').value.trim();st.phase='done';render()};
+ window.scrollTo(0,0);
+}
+function done(){
+ const score=st.sus.reduce((a,v,i)=>a+(i%2===0?v-1:5-v),0)*2.5;
+ const code='R'+Math.random().toString(36).slice(2,7).toUpperCase();
+ const lines=[`SWE482 prototype test result ${code}`,`Date: ${new Date().toLocaleString()}`,`Age ${st.bg.age} | ${st.bg.occ} | shops online ${st.bg.shop} | booked train online ${st.bg.train} | ${st.bg.dev}`,'',
+  ...st.res.map(r=>`${r.id}: ${r.ok?'SUCCESS':'FAIL'} | ${r.sec}s | ${r.clicks} taps, ${r.mis} misses | ease ${r.ease}/7 | ${r.why}${r.notes.length?' | '+r.notes.join(', '):''}${r.comment?' | "'+r.comment+'"':''}`),'',
+  `SUS answers: ${st.sus.join(',')}`,`SUS score: ${score}`,st.like?`Liked: ${st.like}`:'',st.dislike?`Confusing: ${st.dislike}`:''].filter((l,i,a)=>l!==''||a[i-1]!=='');
+ const txt=lines.join('\n');
+ app.innerHTML=`<div class="wrap"><h1>Thank you!</h1><p><b>Please send this result to the student who shared the link</b>: tap Copy and paste it in WhatsApp, or take a screenshot of this page.</p>
+ <div class="card"><div class="mut">Your usability score (SUS)</div><div class="big">${score}</div><p class="mut">Above 68 counts as above average.</p>
+ <div class="scroll"><table><thead><tr><th>Task</th><th>Result</th><th>Time</th><th>Misses</th><th>Ease</th></tr></thead><tbody>${st.res.map(r=>`<tr><td>${r.id}</td><td style="color:${r.ok?'var(--ok)':'var(--bad)'}">${r.ok?'Success':'Not completed'}</td><td>${r.sec}s</td><td>${r.mis}</td><td>${r.ease}/7</td></tr>`).join('')}</tbody></table></div></div>
+ <p><button class="pri" id="cp">Copy result text</button> <span id="cpm" class="mut"></span></p><pre id="tx"></pre></div>`;
+ document.getElementById('tx').textContent=txt;
+ document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);document.getElementById('cpm').textContent='Copied.'}catch(e){document.getElementById('cpm').textContent='Copy is blocked here. Select the text below or take a screenshot.'}};
+ window.scrollTo(0,0);
+}
+function render(){({intro,brief,sus,done})[st.phase]()}
+Object.values(S).forEach(s=>{const i=new Image();i.src=s.img});
+render();
+}
+</script>
+</body></html>
